@@ -12,15 +12,31 @@ class TodoItem {
         this.id = id;
         this.title = title;
         this.description = description;
-        this.completed = false; // default pending
+        this.completed = false; // default: pending
     }
 
     public int getId() {
         return id;
     }
 
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
     public boolean isCompleted() {
         return completed;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public void markCompleted() {
@@ -60,7 +76,14 @@ public class TodoListApp {
                 case 4:
                     markTaskCompleted();
                     break;
+                case 5:
+                    deleteTask();
+                    break;
+                case 6:
+                    editTask();
+                    break;
                 case 0:
+                    // no exit message (as you prefer)
                     break;
                 default:
                     System.out.println("Invalid choice! Please try again.");
@@ -77,6 +100,8 @@ public class TodoListApp {
         System.out.println("2. View All Tasks");
         System.out.println("3. View Pending Tasks");
         System.out.println("4. Mark Task as Completed");
+        System.out.println("5. Delete Task");
+        System.out.println("6. Edit Task");
         System.out.println("0. Exit");
         System.out.println("================================");
     }
@@ -145,6 +170,58 @@ public class TodoListApp {
         } else {
             System.out.println("Task with ID " + id + " not found.");
         }
+    }
+
+    private static void deleteTask() {
+        System.out.println("\n--- Delete Task ---");
+        int id = readInt("Enter Task ID to delete: ");
+
+        TodoItem toRemove = null;
+        for (TodoItem task : tasks) {
+            if (task.getId() == id) {
+                toRemove = task;
+                break;
+            }
+        }
+
+        if (toRemove != null) {
+            tasks.remove(toRemove);
+            System.out.println("Task with ID " + id + " deleted successfully.");
+        } else {
+            System.out.println("Task with ID " + id + " not found.");
+        }
+    }
+
+    private static void editTask() {
+        System.out.println("\n--- Edit Task ---");
+        int id = readInt("Enter Task ID to edit: ");
+
+        TodoItem toEdit = null;
+        for (TodoItem task : tasks) {
+            if (task.getId() == id) {
+                toEdit = task;
+                break;
+            }
+        }
+
+        if (toEdit == null) {
+            System.out.println("Task with ID " + id + " not found.");
+            return;
+        }
+
+        System.out.print("Enter new title (leave empty to keep same): ");
+        String newTitle = scanner.nextLine();
+        if (!newTitle.trim().isEmpty()) {
+            toEdit.setTitle(newTitle);
+        }
+
+        System.out.print("Enter new description (leave empty to keep same): ");
+        String newDesc = scanner.nextLine();
+        if (!newDesc.trim().isEmpty()) {
+            toEdit.setDescription(newDesc);
+        }
+
+        System.out.println("Task updated successfully.");
     }
 
     private static int readInt(String message) {
