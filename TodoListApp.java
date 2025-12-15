@@ -40,6 +40,9 @@ public class TodoListApp {
                 case 1:
                     addTask();
                     break;
+                case 2:
+                    viewAllTasks();
+                    break;
                 case 0:
                     break;
                 default:
@@ -54,6 +57,7 @@ public class TodoListApp {
     private static void printMenu() {
         System.out.println("\n===== TO-DO LIST MANAGER =====");
         System.out.println("1. Add Task");
+        System.out.println("2. View All Tasks");
         System.out.println("0. Exit");
         System.out.println("================================");
     }
@@ -70,6 +74,18 @@ public class TodoListApp {
         tasks.add(task);
 
         System.out.println("Task added successfully with ID: " + task.getId());
+    }
+
+    private static void viewAllTasks() {
+        System.out.println("\n--- All Tasks ---");
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks found.");
+            return;
+        }
+
+        for (TodoItem task : tasks) {
+            System.out.println(task);
+        }
     }
 
     private static int readInt(String message) {
