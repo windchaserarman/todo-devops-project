@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
 //Todo..
 class TodoItem {
     private int id;
@@ -56,7 +57,8 @@ public class TodoListApp {
     private static int nextId = 1;
     private static Scanner scanner = new Scanner(System.in);
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+      {
         int choice;
 
         do {
